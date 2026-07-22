@@ -4,9 +4,21 @@ App de escritorio (Windows/Linux) con Flutter y SQLite para gestionar productos.
 
 ## Capturas
 
-| Listado | Crear | Editar | Eliminar |
-|---------|-------|--------|----------|
-| ![Listado](capturas/read.PNG) | ![Crear](capturas/crear.PNG) | ![Editar](capturas/editar.PNG) | ![Eliminar](capturas/eliminar.PNG) |
+### Listado de Productos
+![Listado](capturas/read.PNG)
+Pantalla principal que muestra todas las cards de productos con su avatar, nombre, descripción y precio. Incluye iconos para editar/eliminar y un botón flotante "+ Nuevo".
+
+### Crear Producto
+![Crear](capturas/crear.PNG)
+Formulario vacío para agregar un nuevo producto. Contiene campos de Nombre (obligatorio), Descripción y Precio, con un botón "Guardar".
+
+### Editar Producto
+![Editar](capturas/editar.PNG)
+Formulario con los datos pre-cargados del producto seleccionado para modificar. Botón "Actualizar" para guardar los cambios.
+
+### Eliminar Producto
+![Eliminar](capturas/eliminar.PNG)
+Diálogo de confirmación que aparece al hacer clic en la papelera. Pregunta "¿Eliminar producto?" con opciones Cancelar y Eliminar.
 
 ## Requisitos
 
