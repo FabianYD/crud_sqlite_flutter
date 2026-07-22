@@ -1,17 +1,70 @@
-# crud_sqlite
+# CRUD SQLite - Flutter
 
-A new Flutter project.
+App de escritorio (Windows/Linux) con Flutter y SQLite para gestionar productos. Operaciones CRUD completas: crear, listar, editar y eliminar.
 
-## Getting Started
+## Capturas
 
-This project is a starting point for a Flutter application.
+| Listado | Crear | Editar | Eliminar |
+|---------|-------|--------|----------|
+| ![Listado](capturas/read.PNG) | ![Crear](capturas/crear.PNG) | ![Editar](capturas/editar.PNG) | ![Eliminar](capturas/eliminar.PNG) |
 
-A few resources to get you started if this is your first Flutter project:
+## Requisitos
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (versión 3.44.6+)
+- Windows 10+ (o Linux con soporte de escritorio)
+- **Modo de desarrollador** activado en Windows (para soporte de symlinks)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Instalación
+
+```bash
+# Clonar el repositorio
+git clone <url-del-repo>
+cd crud_sqlite
+
+# Obtener dependencias
+flutter pub get
+
+# Ejecutar en modo escritorio
+flutter run -d windows
+```
+
+## Funcionamiento
+
+La app usa una base de datos **SQLite** local con una sola tabla `productos`:
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `id` | INTEGER (PK) | Auto-incrementable |
+| `nombre` | TEXT (NOT NULL) | Nombre del producto |
+| `descripcion` | TEXT | Descripción opcional |
+| `precio` | REAL | Precio del producto |
+
+### Estructura del proyecto
+
+```
+lib/
+├── main.dart                   # Punto de entrada, init SQLite FFI
+├── models/
+│   └── producto.dart           # Modelo Producto
+├── database/
+│   └── database_helper.dart    # Singleton CRUD (insertar, obtenerTodos, actualizar, eliminar)
+└── screens/
+    ├── producto_list_page.dart  # Listado con cards, pull-to-refresh, snackbars
+    └── producto_form_page.dart  # Formulario crear/editar con validacion
+```
+
+### Operaciones
+
+- **Listar** — Cards con avatar, nombre, descripcion y precio. Pull-to-refresh para recargar.
+- **Crear** — FAB "Nuevo" abre formulario con nombre (obligatorio), descripcion y precio.
+- **Editar** — Tap en cualquier card o icono de lapiz para modificar.
+- **Eliminar** — Icono de papelera con confirmacion dialog. SnackBar de confirmacion.
+
+### Dependencias principales
+
+| Paquete | Version | Uso |
+|---------|---------|-----|
+| `sqflite` | ^2.3.0 | Base de datos SQLite |
+| `sqflite_common_ffi` | ^2.3.0 | Soporte SQLite en escritorio |
+| `path` | ^1.9.0 | Rutas de archivos |
+| `path_provider` | ^2.1.0 | Directorio de la base de datos |
